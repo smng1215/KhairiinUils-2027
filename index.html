@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>“Хайрын Үйлс” Чуулган — 2027 оны хавчуурга</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #f4f1ea;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px;
+    }
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .bookmark {
+      width: 296px;
+      background: #fffdf9;
+      border: 1px solid #dfd6c7;
+      border-top: 10px solid #6b4f3b;
+      border-radius: 6px 6px 28px 28px;
+      padding: 28px 22px 36px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    .church {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #6b4f3b;
+      margin-bottom: 6px;
+    }
+    .tag {
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8c6d53;
+      margin-bottom: 18px;
+    }
+    .ref {
+      font-weight: 700;
+      font-size: 18px;
+      color: #2c221e;
+      margin-bottom: 12px;
+    }
+    .text {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: #3f352f;
+      min-height: 136px;
+    }
+    .edition {
+      margin-top: 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #8c6d53;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      width: 296px;
+    }
+    button {
+      flex: 1;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .draw-btn {
+      background: #6b4f3b;
+      color: #fff;
+    }
+    .draw-btn:hover { background: #553e2e; }
+    .save-btn {
+      background: #e6dfd3;
+      color: #2c221e;
+    }
+    .save-btn:hover { background: #d8cebe; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bookmark">
+      <div class="church">“Хайрын Үйлс” Чуулган</div>
+      <div class="tag">Жилийн хавчуурга</div>
+      <div class="ref" id="ref">Товч дарж сугална уу</div>
+      <div class="text" id="text">ЭЗЭНий үг таны замыг гэрэлтүүлэх болтугай.</div>
+      <div class="edition">2027 он · Ариун Библи (АБ2004)</div>
+    </div>
+
+    <div class="actions">
+      <button class="draw-btn" onclick="drawVerse()">Эшлэл сугалах</button>
+      <button class="save-btn" onclick="downloadPng()">PNG татах</button>
+    </div>
+  </div>
+
+  <script>
+    const verses = [
+      [
+        "Сургаалт үгс 3:5–6",
+        "Бүх зүрхээрээ ЭЗЭНд итгэ. Өөрийн ойлголтод бүү түшиглэ. Өөрийн бүх замаараа Түүнийг таньж мэд. Тэр чиний замыг шулуун болгоно."
+      ],
+      [
+        "Иеремиа 29:11",
+        "“Учир нь Би та нарын төлөөх Өөрийн төлөвлөгөөнүүдийг мэднэ. Энэ бол та нарыг зовоох бус, сайн сайхан болгож, ирээдүй ба найдвар өгөх төлөвлөгөө юм” гэж ЭЗЭН айлдаж байна."
+      ],
+      [
+        "Исаиа 41:10",
+        "Би чамтай хамт байгаа тул бүү ай! Өөрийнхөө талаар бүү санаа зов. Учир нь Би чиний Бурхан. Би чамайг тэнхрүүлж, үнэхээр чамд тусална. Би заавал Өөрийн зөв баруун мутраар чамайг хамгаална."
+      ],
+      [
+        "Иошуа 1:9",
+        "Би чамд тушаагаагүй юу? Тууштай бөгөөд зоригтой бай! Бүү чичир, бүү цөхөр. Учир нь хаа ч явсан чиний Бурхан ЭЗЭН чамтай хамт байна."
+      ],
+      [
+        "Дуулал 23:1",
+        "ЭЗЭН бол миний хоньчин, Надад дутах зүйл нэг ч үгүй."
+      ],
+      [
+        "Филиппой 4:6–7",
+        "Юунд ч бүү санаа зов. Харин аливаа зүйлд залбирал болон гуйлтаараа талархалтайгаар Бурханд хүсэлтээ мэдүүл. Тэгвэл бүх оюун ухаанаас дээгүүр байх Бурханы амар тайван нь Христ Есүс дотор та нарын зүрх сэтгэл, бодол санааг хамгаална."
+      ],
+      [
+        "Филиппой 4:13",
+        "Надад хүч өгөгч Түүгээр би бүгдийг хийж чадна."
+      ],
+      [
+        "Ром 8:28",
+        "Бурханыг хайрладаг, Түүний зорилгын дагуу дуудагдсан хүмүүсийн сайн сайхны төлөө бүх юм хамтдаа ажилладаг гэдгийг бид мэднэ."
+      ],
+      [
+        "Матай 6:33",
+        "Харин эхлээд Түүний хаанчлал болон зөвт байдлыг хайгтун. Тэгвэл энэ бүхнийг та нарт нэмж өгнө."
+      ],
+      [
+        "Матай 11:28",
+        "Эцэж туйлдсан, хүнд ачаа үүрсэн бүгд ээ, Над уруу ир. Би та нарыг амраая."
+      ],
+      [
+        "Дуулал 37:5",
+        "Өөрийн замыг ЭЗЭНд даатга. Мөн Түүнд итгэ. Тэр гүйцэлдүүлэх болно."
+      ],
+      [
+        "Дуулал 121:1–2",
+        "Би нүдээ уулс өөд өргөнө. Миний тусламж хаанаас ирэх вэ? Миний тусламж тэнгэр, газрыг бүтээсэн ЭЗЭНээс ирнэ."
+      ],
+      [
+        "Исаиа 40:31",
+        "Харин ЭЗЭНд найдагчид хүчээ сэлбэнэ. Тэд бүргэд шиг жигүүрээ дэвэн дээш хөөрнө. Тэд гүйх боловч цуцахгүй, алхах боловч ядрахгүй."
+      ],
+      [
+        "2 Коринт 5:7",
+        "Учир нь бид хараагаар бус, итгэлээр алхдаг."
+      ],
+      [
+        "Галат 6:9",
+        "Сайныг үйлдэхдээ бүү цуцагтун. Хэрэв бид шантрахгүй бол зохистой цагт хураах болно."
+      ],
+      [
+        "1 Петр 5:7",
+        "Тэр та нарт санаа тавьдаг тул бүх санаа зовнилоо Түүнд даатга."
+      ],
+      [
+        "Иаков 1:5",
+        "Харин та нарын хэн нэгэн нь мэргэн ухаанаар дутвал бүх хүнд өгөөмрөөр, зэмлэлгүйгээр өгдөг Бурханаас гуйг. Түүнд өгөгдөх болно."
+      ],
+      [
+        "Иохан 14:27",
+        "Амар амгаланг Би та нарт үлдээнэ. Өөрийн амар амгаланг Би та нарт өгнө. Үүнийг Би та нарт ертөнцийн өгдгөөс өөрөөр өгч байна. Зүрхээ бүү зовоо, бүү ай."
+      ],
+      [
+        "Дуулал 32:8",
+        "Би чамд заавар өгч, явах замыг чинь зааж өгнө. Би чамайг нүд салгалгүй харж зөвлөнө."
+      ],
+      [
+        "Исаиа 43:19",
+        "Харагтун, Би шинэ зүйл хийж байна. Одоо энэ нь бий болж байна. Та нар үүнийг мэдэхгүй гэж үү? Би бүр цөлд ч зам гаргаж, элсэн цөлд ч гол урсгана."
+      ]
+    ];
+
+    let current = { ref: "Жилийн хавчуурга", text: "ЭЗЭНий үг таны замыг гэрэлтүүлэх болтугай." };
+
+    function drawVerse() {
+      const [ref, text] = verses[Math.floor(Math.random() * verses.length)];
+      current = { ref, text };
+      document.getElementById("ref").textContent = ref;
+      document.getElementById("text").textContent = text;
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + " ";
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, y);
+          line = words[i] + " ";
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, y);
+    }
+
+    function downloadPng() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 720;
+      canvas.height = 1280;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#fffdf9";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#6b4f3b";
+      ctx.fillRect(0, 0, canvas.width, 36);
+
+      ctx.fillStyle = "#6b4f3b";
+      ctx.font = "600 32px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("“Хайрын Үйлс” Чуулган", canvas.width / 2, 145);
+
+      ctx.fillStyle = "#8c6d53";
+      ctx.font = "600 24px system-ui, sans-serif";
+      ctx.fillText("ЖИЛИЙН ХАВЧУУРГА", canvas.width / 2, 195);
+
+      ctx.fillStyle = "#2c221e";
+      ctx.font = "700 44px system-ui, sans-serif";
+      ctx.fillText(current.ref, canvas.width / 2, 325);
+
+      ctx.fillStyle = "#3f352f";
+      ctx.font = "400 36px system-ui, sans-serif";
+      wrapText(ctx, current.text, canvas.width / 2, 455, 580, 58);
+
+      ctx.fillStyle = "#8c6d53";
+      ctx.font = "500 26px system-ui, sans-serif";
+      ctx.fillText("2027 он · Ариун Библи (АБ2004)", canvas.width / 2, 1140);
+
+      const link = document.createElement("a");
+      link.download = "hairyn-uils-2027-havchuulga.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+  </script>
+</body>
+</html>
